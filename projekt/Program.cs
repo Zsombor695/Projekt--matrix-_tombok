@@ -15,7 +15,7 @@ namespace projekt
         static string performance = "";
         static int pont = 0;
         static int timer = 100;
-        static int  Irany = 1;
+        static int Irany = 1;
         static int level = 1;
         static int lassuKozMs = 1000;
         static double multiplier = 0;
@@ -54,12 +54,12 @@ namespace projekt
             long utolsoLassuEsemeny = 0;
             long utolsoLassuEsemeny2 = 0;
             const int gyorsKozMs = 200;
-            
+
             const int lassuKozMs2 = 1000;
             while (!jatekVege)
             {
                 long most = ora.ElapsedMilliseconds;
-               
+
                 while (Console.KeyAvailable)
                 {
                     ConsoleKeyInfo billentyu = Console.ReadKey(true);
@@ -78,7 +78,7 @@ namespace projekt
                         loves();
                     }
                 }
-               
+
                 if (most - utolsoGyorsEsemeny >= gyorsKozMs)
                 {
                     GolyoMozgas();
@@ -145,8 +145,8 @@ namespace projekt
 
 
             }
-            Console.WriteLine("Timer: " + timer + "\n" + "Your score: " + pont*multiplier + "\n" + performance);
-            
+            Console.WriteLine("Timer: " + timer + "\n" + "Your score: " + pont * multiplier + "\n" + performance);
+
 
 
         }
@@ -257,7 +257,7 @@ namespace projekt
                         {
                             ujY++;
                         }
-                         if (ujY >= jatekosY)
+                        if (ujY >= jatekosY)
                         {
                             jatekVege = true;
                             continue;
@@ -314,7 +314,7 @@ namespace projekt
         }
 
         static void Kirajzolas()
-            {
+        {
             Console.SetCursorPosition(0, 0);
             Console.WriteLine($"SCORE:  {pont}\tTime:   {timer}\tLevel {level}");
             Console.WriteLine("-----------------------------------------------");
@@ -333,7 +333,7 @@ namespace projekt
             Start();
             Feltoltes();
             Jatek();
-            
+
 
 
             Console.CursorVisible = true;
