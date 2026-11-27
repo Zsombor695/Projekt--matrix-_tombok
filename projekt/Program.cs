@@ -10,8 +10,6 @@ namespace projekt
         static string[,] matrix = new string[20, 30];
         static bool[,] enemies = new bool[20, 30];
         static List<int[]> bullets = new List<int[]>();
-        // static Random re = new Random(); viccbõl
-        //static int maxSor = 0;
         static int jatekosX = 14;
         static int jatekosY = 18;
         static string performance = "";
@@ -54,7 +52,7 @@ namespace projekt
             long utolsoLassuEsemeny = 0;
             long utolsoLassuEsemeny2 = 0;
             const int gyorsKozMs = 200;
-            const int lassuKozMs = 400;
+            const int lassuKozMs = 1000;
             const int lassuKozMs2 = 1000;
             while (!jatekVege)
             {
@@ -100,6 +98,7 @@ namespace projekt
                 }
                 Thread.Sleep(5);
             }
+            Multiplier();
             Console.Clear();
             if (gyozelem)
             {
@@ -109,8 +108,8 @@ namespace projekt
             {
                 Console.WriteLine("GAME OVER!");
             }
-            Console.WriteLine("Your score: " + pont*multiplier + "\n" + performance);
-            Console.WriteLine("Press any key to exit...");
+            Console.WriteLine("Timer: " + timer + "\n" + "Your score: " + pont*multiplier + "\n" + performance);
+            Console.WriteLine("Press any key to go to the next level..");
 
             Console.ReadKey(true);
         }
@@ -221,8 +220,7 @@ namespace projekt
                         {
                             ujY++;
                         }
-                        // Ha az ellenseg eleri a jatekost
-                        if (ujY >= jatekosY)
+                         if (ujY >= jatekosY)
                         {
                             jatekVege = true;
                             continue;
@@ -261,17 +259,17 @@ namespace projekt
                 multiplier = 3;
                 performance = "Amazing!";
             }
-            else if (timer > 90 && timer <= 120)
+            else if (timer <= 100)
             {
                 multiplier = 4;
                 performance = "Wonderful!";
             }
-            else if (timer > 120 && timer <= 150)
+            else if (timer > 100 && timer <= 110)
             {
                 multiplier = 5;
                 performance = "Rampage!!";
             }
-            else if (timer > 150)
+            else
             {
                 multiplier = 7;
                 performance = "Ultrakill!!!";
@@ -297,9 +295,9 @@ namespace projekt
             Console.CursorVisible = false;
             Start();
             Feltoltes();
-            Multiplier();
             Jatek();
             
+
             Console.CursorVisible = true;
         }
     }
