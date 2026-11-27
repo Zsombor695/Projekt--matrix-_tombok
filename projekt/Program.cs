@@ -16,6 +16,8 @@ namespace projekt
         static int pont = 0;
         static int timer = 100;
         static int  Irany = 1;
+        static int level = 1;
+        static int lassuKozMs = 1000;
         static double multiplier = 0;
         static bool jatekVege = false;
         static bool gyozelem = false;
@@ -52,7 +54,7 @@ namespace projekt
             long utolsoLassuEsemeny = 0;
             long utolsoLassuEsemeny2 = 0;
             const int gyorsKozMs = 200;
-            const int lassuKozMs = 1000;
+            
             const int lassuKozMs2 = 1000;
             while (!jatekVege)
             {
@@ -102,16 +104,51 @@ namespace projekt
             Console.Clear();
             if (gyozelem)
             {
-                Console.WriteLine("YOU WIN!");
+                Console.WriteLine($"YOU WON LEVEL {level}!");
+                Console.WriteLine("Press R key to go to the next level");
+
+                ConsoleKeyInfo ujrakezdes = Console.ReadKey(true);
+                if (ujrakezdes.Key == ConsoleKey.R)
+                {
+                    lassuKozMs -= 200;
+                    level++;
+                    jatekVege = false;
+                    gyozelem = false;
+                    Console.WriteLine($"------------Level {level}------------");
+                    Console.WriteLine("Space: Shoot \nRight: RightArrow \nLeft: LeftArrow");
+                    Console.WriteLine("Press any key to continue the game...");
+                    Console.ReadKey(true);
+                    Feltoltes();
+                    Jatek();
+                }
+                else
+                {
+                    Console.WriteLine("Vége");
+                    jatekVege = true;
+                }
             }
             else
             {
                 Console.WriteLine("GAME OVER!");
+                ConsoleKeyInfo ujrakezdes1 = Console.ReadKey(true);
+                if (ujrakezdes1.Key == ConsoleKey.R)
+                {
+                    Start();
+                    Feltoltes();
+                    Jatek();
+                }
+                else
+                {
+                    Console.WriteLine("Vége");
+                    jatekVege = true;
+                }
+
+
             }
             Console.WriteLine("Timer: " + timer + "\n" + "Your score: " + pont*multiplier + "\n" + performance);
-            Console.WriteLine("Press any key to go to the next level..");
+            
 
-            Console.ReadKey(true);
+
         }
         static void modosit()
         {
@@ -279,7 +316,7 @@ namespace projekt
         static void Kirajzolas()
             {
             Console.SetCursorPosition(0, 0);
-            Console.WriteLine($"SCORE:  {pont}\tTime:   {timer}");
+            Console.WriteLine($"SCORE:  {pont}\tTime:   {timer}\tLevel {level}");
             Console.WriteLine("-----------------------------------------------");
             for (int i = 0; i < matrix.GetLength(0); i++)
             {
@@ -297,6 +334,7 @@ namespace projekt
             Feltoltes();
             Jatek();
             
+
 
             Console.CursorVisible = true;
         }
