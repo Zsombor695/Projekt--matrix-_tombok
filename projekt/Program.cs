@@ -15,7 +15,7 @@ namespace projekt
         static string performance = "";
         static int pont = 0;
         static int timer = 100;
-        static int Irany = 1;
+        static int  Irany = 1;
         static int level = 1;
         static int lassuKozMs = 1000;
         static double multiplier = 0;
@@ -54,7 +54,7 @@ namespace projekt
             long utolsoLassuEsemeny = 0;
             long utolsoLassuEsemeny2 = 0;
             const int gyorsKozMs = 200;
-
+            
             const int lassuKozMs2 = 1000;
             while (!jatekVege)
             {
@@ -123,7 +123,7 @@ namespace projekt
                 }
                 else
                 {
-                    Console.WriteLine("Vége");
+                    Console.WriteLine("VÃ©ge");
                     jatekVege = true;
                 }
             }
@@ -139,14 +139,14 @@ namespace projekt
                 }
                 else
                 {
-                    Console.WriteLine("Vége");
+                    Console.WriteLine("VÃ©ge");
                     jatekVege = true;
                 }
 
 
             }
-            Console.WriteLine("Timer: " + timer + "\n" + "Your score: " + pont * multiplier + "\n" + performance);
-
+            Console.WriteLine("Timer: " + timer + "\n" + "Your score: " + pont*multiplier + "\n" + performance);
+            
 
 
         }
@@ -255,7 +255,7 @@ namespace projekt
                         {
                             ujY++;
                         }
-                        if (ujY >= jatekosY)
+                         if (ujY >= jatekosY)
                         {
                             jatekVege = true;
                         }
@@ -330,7 +330,7 @@ namespace projekt
             Start();
             Feltoltes();
             Jatek();
-
+            
 
 
             Console.CursorVisible = true;
