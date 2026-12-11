@@ -59,7 +59,7 @@ namespace projekt
             while (!jatekVege)
             {
                 long most = ora.ElapsedMilliseconds;
-               
+
                 while (Console.KeyAvailable)
                 {
                     ConsoleKeyInfo billentyu = Console.ReadKey(true);
@@ -78,7 +78,7 @@ namespace projekt
                         loves();
                     }
                 }
-               
+
                 if (most - utolsoGyorsEsemeny >= gyorsKozMs)
                 {
                     GolyoMozgas();
@@ -192,7 +192,6 @@ namespace projekt
                 if (y < 0)
                 {
                     bullets.RemoveAt(i);
-                    continue;
                 }
                 if (enemies[y, x])
                 {
@@ -200,7 +199,6 @@ namespace projekt
                     bullets.RemoveAt(i);
                     pont += 10;
                     timer += 2;
-                    continue;
                 }
                 bullets[i][1] = y;
             }
@@ -260,7 +258,6 @@ namespace projekt
                          if (ujY >= jatekosY)
                         {
                             jatekVege = true;
-                            continue;
                         }
                         ujEnemies[ujY, ujX] = true;
                     }
@@ -314,7 +311,7 @@ namespace projekt
         }
 
         static void Kirajzolas()
-            {
+        {
             Console.SetCursorPosition(0, 0);
             Console.WriteLine($"SCORE:  {pont}\tTime:   {timer}\tLevel {level}");
             Console.WriteLine("-----------------------------------------------");
