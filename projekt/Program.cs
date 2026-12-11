@@ -192,7 +192,6 @@ namespace projekt
                 if (y < 0)
                 {
                     bullets.RemoveAt(i);
-                    continue;
                 }
                 if (enemies[y, x])
                 {
@@ -200,7 +199,6 @@ namespace projekt
                     bullets.RemoveAt(i);
                     pont += 10;
                     timer += 2;
-                    continue;
                 }
                 bullets[i][1] = y;
             }
@@ -260,7 +258,6 @@ namespace projekt
                         if (ujY >= jatekosY)
                         {
                             jatekVege = true;
-                            continue;
                         }
                         ujEnemies[ujY, ujX] = true;
                     }
